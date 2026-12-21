@@ -9,7 +9,7 @@
 
 ## ลิงก์
 
-- 
+- github : **(https://github.com/290352Pi/stvc)*
 - เว็บที่ใช้งานจริง (Vercel): **(https://stvc.vercel.app/)**
 
 ## เทคโนโลยี
