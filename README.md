@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# STVC New Year Treats Mobile
 
-## Getting Started
+เว็บแอปแบบ Mobile-First สำหรับจองเบเกอรี่เทศกาลปีใหม่ (เค้กเนยสด, คุกกี้เนย ฯลฯ) พร้อมคำนวณส่วนลด มัดจำ และยอดคงเหลือ
 
-First, run the development server:
+## ข้อมูลผู้จัดทำ
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- ชื่อ-สกุล: **<ใส่ชื่อ-สกุล>**
+- รหัสนักศึกษา: **<ใส่รหัสนักศึกษา>**
+
+## ลิงก์
+
+- Figma (Wireframe / Mockup): <ใส่ลิงก์ Figma>
+- เว็บที่ใช้งานจริง (Vercel): <ใส่ลิงก์ Vercel>
+
+## เทคโนโลยี
+
+Next.js 14 (App Router) · React 18 · Tailwind CSS 3
+
+## โครงสร้าง
+
+```
+app/page.js              หน้าหลัก 3 ขั้นตอน (state + conditional rendering)
+components/ProductCard   การ์ดสินค้า + ช่องกรอกจำนวน + validation
+components/SummaryCard   การ์ดสรุปยอด/ส่วนลด/มัดจำ/คงเหลือ
+lib/calc.js              ตรรกะคำนวณราคาและส่วนลด (ฟังก์ชันล้วน)
+tests/calc.test.mjs      เทสต์ตรรกะ
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## เงื่อนไขส่วนลดและการชำระ
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| เงื่อนไข | ผล |
+|---|---|
+| ยอดรวม ≥ ฿500 | ลด 10% |
+| ยอดรวม ≥ ฿1,000 | ลด 15% (แทน 10%) |
+| คุกกี้เนย ≥ 3 กล่อง | ลดเพิ่ม 10% เฉพาะยอดคุกกี้ |
+| โค้ด `STVC2027` | ลด ฿50 เมื่อยอดสินค้า ≥ ฿800 |
+| จัดส่ง | ฿60 ฟรีเมื่อยอดหลังลด ≥ ฿1,500 |
+| ยอดสุทธิ ≥ ฿1,000 | มัดจำ 50% ที่เหลือชำระวันรับสินค้า |
+| ยอดสุทธิ < ฿1,000 | ชำระเต็มจำนวน |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Validation: จำนวนติดลบ, เท่ากับ 0, ไม่ใช่จำนวนเต็ม หรือเกิน 50 จะแสดงข้อความเตือนและกดไปต่อไม่ได้
 
-## Learn More
+## รันในเครื่อง
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm test         # ทดสอบตรรกะคำนวณ
+npm run build
+```
